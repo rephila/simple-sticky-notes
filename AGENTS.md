@@ -299,7 +299,7 @@ enforces the mechanical half; a deviation is recorded in section 10.
 The rules live here and in `docs/rules/`; the rest of the repository
 has no documentation folder.
 
-**Cursor rules:** `.cursor/rules/graphify.mdc`.
+**Rules:** `rules/graphify.mdc`.
 
 **Other agent contexts present:** `.github/copilot-instructions.md`.
 
