@@ -6,9 +6,8 @@ alwaysApply: true
 This project has a graphify knowledge graph at graphify-out/.
 
 **MANDATORY: Before using Read, Grep, Glob, or Bash to explore the codebase, you MUST run graphify first:**
-- `graphify query "<question>"` — scoped subgraph for any codebase or architecture question
-- `graphify path "<A>" "<B>"` — dependency path between two symbols
-- `graphify explain "<concept>"` — all nodes related to a concept
+- MCP `graphify` tools `query_graph` / `get_node` / `get_neighbors` / `shortest_path` with `project_path` = this repo root (`D:\\projects\\simple-sticky-notes`). Cursor starts the MCP from the user home, not this folder.
+- CLI fallback (run in the repo): `graphify query "<question>"`, `graphify path "<A>" "<B>"`, `graphify explain "<concept>"`
 
 This applies to YOU and to every subagent you spawn. Include this rule explicitly in every subagent prompt that involves code exploration. Do not skip graphify because files are "already known" or because you are executing a plan — the graph surfaces cross-file dependencies and INFERRED edges that grep and Read cannot find.
 

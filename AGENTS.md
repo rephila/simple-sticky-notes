@@ -6,7 +6,9 @@
 >
 > **Scope.** This repository only.
 >
-> **What it is.** Simple Sticky Notes
+> **What it is.** Desktop-only Obsidian plugin that opens a Markdown file in a
+> floating, pinnable popout with per-note colours and opacity, and restores the
+> windows on the next start.
 
 ## 1. How to use these rules
 
@@ -39,7 +41,7 @@
 
 **Stack:** Node.js + TypeScript · Vitest
 
-**Entry points:** `dev` → `node esbuild.config.mjs`
+**Entry points:** `main.ts` (plugin `onload`/`onunload`); `main.js` is the esbuild bundle
 
 | Path | Purpose |
 | --- | --- |
@@ -71,8 +73,8 @@ Every command above was read from this repository's manifests and CI configurati
 | --- | --- |
 | Remote | `https://github.com/rephila/simple-sticky-notes.git` |
 | Branch | `main` |
-| Working tree | 14 uncommitted path(s) — inspect before editing |
-| Last commit | `60fa37e 2026-08-30 chore: add Graphify Cursor knowledge graph` |
+| Working tree | 20 uncommitted path(s) — inspect before editing |
+| Last commit | `3bcb666 2026-11-13 Split AGENTS.md into an index and docs/rules` |
 | Agent instruction file | `AGENTS.md` (this file) |
 
 **CI:** GitHub Actions. Configuration in `.github/workflows/release.yml`.
@@ -199,7 +201,7 @@ says so. Naming, layout, imports, docstrings and line length follow the named
 standard for **new and changed code**, and the formatter and linter own the
 mechanical half. A deviation is recorded in section 10 with its reason; a
 drive-by reformat of untouched files is not a change. The full map and the
-deviation policy live in `D:\ai_manager\ruleset\standards.md`.
+deviation policy live in this repository's `.prettierrc`, `eslint` configuration and code. The external `D:\ai_manager` ruleset is not installed; do not cite it.
 
 ### Node.js + TypeScript
 
@@ -261,7 +263,8 @@ enforces the mechanical half; a deviation is recorded in section 10.
 
 ### Known traps
 
-- `manifest.json` says `minAppVersion: 1.5.0`; the README says Obsidian 1.13.0+. Obsidian enforces the manifest, so the README is the stale one.
+- `manifest.json` and `README.md` agree on Obsidian `1.5.0+`; the manifest is
+  what Obsidian enforces, so keep both in step.
 - `main.ts` `onunload()` calls `updateWorkspaceNotes` without awaiting it, so the save races Obsidian's shutdown; `destroyAllStickyNotes` clears `leafsList` and saves the empty list as its defined behaviour. Do not "fix" either by deleting note files.
 - The release workflow runs `npm ci && npm run build` on a tag; it never runs the tests, so a green release is not a tested release.
 - `tests/README.md` quotes 51 checks; that is a snapshot, not a guarantee. Run the suite instead of citing the number.
@@ -283,11 +286,11 @@ enforces the mechanical half; a deviation is recorded in section 10.
 
 - **The standard governs new and changed code.** The existing tree is not reformatted in one sweep; that would bury the real change under noise. A file you touch becomes standard-conforming when you touch it.
 - **A deviation is a decision, not an accident.** If the repository must differ from the standard — a generated file, a vendored tree, a third-party layout — say which, where and why, here.
-### Size debt (measured by `sizes.py`)
+### Size debt (last measured snapshot)
 
 - **1 file(s) over the 1000-line ceiling.** Split by concern before extending any of them; the largest:
   - `core/views/StickyNoteLeaf.ts` — 1,026 lines
-- Every path and line count: `D:\projects\ai_manager\ruleset\size-report.md`.
+- Counts are a point-in-time snapshot. Re-measure with the project's own tooling before relying on a line count; no external size report is installed.
 
 ## 11. Documentation, memory and agent context
 

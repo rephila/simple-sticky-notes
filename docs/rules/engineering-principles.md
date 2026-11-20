@@ -189,10 +189,10 @@
 - **Exempt:** generated files (`*.g.dart`, `*.gen.*`, `*_pb2.py`,
   `*.designer.cs`), vendored or upstream code, migrations and data tables. The
   generator owns their size; the exemption is written down, not assumed.
-- **Debt is measured, not estimated.** `D:\ai_manager\ruleset\size-report.md`
-  lists every handwritten file over 600 lines. A file over the ceiling is
-  split as part of the next work unit that would otherwise extend it, and a new
-  file is never born over the ceiling.
+- **Debt is measured, not estimated.** Measure the file with the project's own
+  tooling; no external size report is installed here. A file over the ceiling
+  is split as part of the next work unit that would otherwise extend it, and a
+  new file is never born over the ceiling.
 
 The basis is not invented here: Parnas on information hiding, Ousterhout's
 *deep modules*, the Google style guides on short functions, McCabe's
