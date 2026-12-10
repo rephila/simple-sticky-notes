@@ -1,0 +1,6 @@
+{
+  "graphify": {
+    "enabled": true,
+    "graph_path": "graphify-out/graph.json"
+  }
+}

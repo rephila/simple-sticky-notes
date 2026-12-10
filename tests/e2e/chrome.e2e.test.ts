@@ -147,7 +147,11 @@ describe("e2e: sticky chrome", () => {
 
 			const element = document.createElement("div");
 
-			if (selector.startsWith(".")) {
+			if (selector.startsWith("#")) {
+
+				element.id = selector.slice(1);
+
+			} else if (selector.startsWith(".")) {
 
 				element.className = selector.slice(1);
 

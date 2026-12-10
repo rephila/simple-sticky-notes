@@ -76,4 +76,37 @@ test.describe("visual e2e: sticky note fixture", () => {
 		await page.goto("/tests/fixtures/sticky-note.html");
 		await expect(page.locator("html.sticky-note-window")).toHaveCount(1);
 	});
+
+	test("edit mode hides Editing Toolbar so content does not shift down", async ({
+		page,
+	}, testInfo) => {
+		await page.goto("/tests/fixtures/sticky-note.html");
+		const previewTop = await page
+			.locator(".markdown-preview-view h2")
+			.evaluate((el) => el.getBoundingClientRect().top);
+		await page.screenshot({
+			path: testInfo.outputPath("preview-mode.png"),
+			fullPage: true,
+		});
+
+		await page.goto("/tests/fixtures/sticky-note-edit.html");
+		const toolbar = page.locator("#editingToolbarModalBar");
+		await expect(toolbar).toHaveCount(1);
+		const toolbarDisplay = await toolbar.evaluate(
+			(el) => getComputedStyle(el).display,
+		);
+		expect(toolbarDisplay).toBe("none");
+
+		const editTop = await page
+			.locator('[data-testid="edit-first-line"]')
+			.evaluate((el) => el.getBoundingClientRect().top);
+		await page.screenshot({
+			path: testInfo.outputPath("edit-mode.png"),
+			fullPage: true,
+		});
+
+		/* Toolbar is 48px tall when visible; allow small fixture chrome delta only */
+		expect(Math.abs(editTop - previewTop)).toBeLessThan(24);
+		expect(editTop).toBeLessThan(previewTop + 48);
+	});
 });

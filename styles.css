@@ -506,6 +506,13 @@ html.sticky-note-window.sticky-note-window .markdown-preview-sizer {
 .app-container.sticky-note.sticky-note .daily-note-navbar,
 .app-container.sticky-note.sticky-note [class*="editingToolbar"],
 .app-container.sticky-note.sticky-note [class*="editing-toolbar"],
+.app-container.sticky-note.sticky-note .editing-toolbar,
+.app-container.sticky-note.sticky-note .obsidian-editing-toolbar,
+.app-container.sticky-note.sticky-note .cMenuToolbarDefaultAesthetic,
+.app-container.sticky-note.sticky-note #editingToolbarModalBar,
+.app-container.sticky-note.sticky-note #editingToolbarPopoverBar,
+.app-container.sticky-note.sticky-note #cMenuToolbarModalBar,
+.app-container.sticky-note.sticky-note #cMenuToolbarPopoverBar,
 .app-container.sticky-note.sticky-note .floating-toc-div,
 .app-container.sticky-note.sticky-note .metadata-container,
 .app-container.sticky-note.sticky-note .metadata-properties,
@@ -1149,52 +1156,32 @@ html.sticky-note-window.sticky-note-window hr,
     margin: 1.5em 0;
 }
 
-/* Theme Editing Toolbar / cMenu in Sticky Notes */
+/*
+ * Editing Toolbar / cMenu must stay hidden in sticky popouts.
+ * Do NOT set display:flex here — that previously overrode chrome hide
+ * rules (ID specificity) and pushed edit-mode content downward.
+ * Match plugin selectors (#editingToolbarModalBar.top) so position:relative
+ * top bars cannot reclaim display:flex and shift content.
+ */
 html.sticky-note-window.sticky-note-window .cMenuToolbarDefaultAesthetic,
 html.sticky-note-window.sticky-note-window #cMenuToolbarModalBar,
 html.sticky-note-window.sticky-note-window #cMenuToolbarPopoverBar,
 html.sticky-note-window.sticky-note-window .editing-toolbar,
 html.sticky-note-window.sticky-note-window .obsidian-editing-toolbar,
 html.sticky-note-window.sticky-note-window #editingToolbarModalBar,
+html.sticky-note-window.sticky-note-window #editingToolbarModalBar.top,
+html.sticky-note-window.sticky-note-window #editingToolbarModalBar.editingToolbarFlex,
 html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar,
-html.sticky-note-window.sticky-note-window #editingToolbarModalBar .subitem,
-html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar .subitem {
-    background-color: var(--note-light-color, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--note-text-color, #1a1a1a) 20%, transparent);
-    color: var(--note-text-color, #1a1a1a);
-    display: flex;
-    /* usually they are flex */
-}
-
-html.sticky-note-window.sticky-note-window #editingToolbarModalBar .x-color-picker-wrapper,
-html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar .x-color-picker-wrapper {
-    background-color: var(--note-light-color, #ffffff);
-    border: 1px solid color-mix(in srgb, var(--note-text-color, #1a1a1a) 20%, transparent);
-    color: var(--note-text-color, #1a1a1a);
-}
-
-html.sticky-note-window.sticky-note-window .cMenuToolbarDefaultAesthetic *,
-html.sticky-note-window.sticky-note-window #cMenuToolbarModalBar *,
-html.sticky-note-window.sticky-note-window #cMenuToolbarPopoverBar *,
-html.sticky-note-window.sticky-note-window .editing-toolbar *,
-html.sticky-note-window.sticky-note-window .obsidian-editing-toolbar *,
-html.sticky-note-window.sticky-note-window #editingToolbarModalBar *,
-html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar * {
-    color: var(--note-text-color, #1a1a1a);
-}
-
-html.sticky-note-window.sticky-note-window .cMenuToolbarDefaultAesthetic svg,
-html.sticky-note-window.sticky-note-window #cMenuToolbarModalBar svg,
-html.sticky-note-window.sticky-note-window #cMenuToolbarPopoverBar svg,
-html.sticky-note-window.sticky-note-window .editing-toolbar svg,
-html.sticky-note-window.sticky-note-window .obsidian-editing-toolbar svg,
-html.sticky-note-window.sticky-note-window #editingToolbarModalBar svg,
-html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar svg {
-    color: var(--note-text-color, #1a1a1a);
-    stroke: var(--note-text-color, #1a1a1a);
-}
-
-html.sticky-note-window.sticky-note-window #editingToolbarModalBar button:hover,
-html.sticky-note-window.sticky-note-window #editingToolbarPopoverBar button:hover {
-    background-color: color-mix(in srgb, var(--note-text-color, #1a1a1a) 15%, transparent);
+html.sticky-note-window.sticky-note-window [class*="editingToolbar"],
+html.sticky-note-window.sticky-note-window [class*="editing-toolbar"] {
+    display: none;
+    visibility: hidden;
+    height: 0;
+    max-height: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
 }

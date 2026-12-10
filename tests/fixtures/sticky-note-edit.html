@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="sticky-note-window">
+<head>
+  <meta charset="utf-8" />
+  <title>sticky-note-edit-fixture</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { margin: 0; }
+    /* Mimic Editing Toolbar "top" style (relative + flex) which pushes content */
+    #editingToolbarModalBar.top {
+      display: flex;
+      flex-wrap: nowrap;
+      position: relative;
+      height: 48px;
+      align-items: center;
+      z-index: 20;
+    }
+    .cm-editor { display: flex; flex-direction: column; height: 100%; }
+    .cm-scroller { flex: 1 1 auto; overflow: auto; }
+    .cm-content { outline: none; }
+    .cm-line { min-height: 1.6em; }
+  </style>
+</head>
+<body class="sticky-note-window">
+  <div class="app-container sticky-note" style="--note-light-color:#faf0d0;--note-text-color:#b42318;--link-color:#1a5fb4;--note-code-bg:#ece4cc;">
+    <div class="view-header">
+      <div class="view-header-title-container">
+        <div class="view-header-title">Azure</div>
+      </div>
+      <div class="view-actions">
+        <div class="view-action color-button sticky-note-button">palette</div>
+        <div class="view-action pin-button sticky-note-button">pin</div>
+        <div class="view-action close-button sticky-note-button">x</div>
+      </div>
+    </div>
+    <!-- Editing Toolbar top bar — must stay display:none under sticky CSS -->
+    <div id="editingToolbarModalBar" class="editingToolbarDefaultAesthetic top">
+      <button type="button" class="editingToolbarCommandItem">B</button>
+      <button type="button" class="editingToolbarCommandItem">I</button>
+    </div>
+    <div class="view-content mod-sticky-source">
+      <div class="markdown-source-view mod-cm6">
+        <div class="cm-editor">
+          <div class="cm-scroller">
+            <div class="cm-content">
+              <div class="cm-line" data-testid="edit-first-line">Resource Status</div>
+              <div class="cm-line">Resource Group | pit-avengers-rg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

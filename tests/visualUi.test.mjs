@@ -71,7 +71,7 @@ test("selection toolbar and hidden Obsidian chrome remain configured", () => {
 
 	assert.match(css, /\.sticky-note-selection-toolbar/);
 	assert.match(css, /\.metadata-container/);
-	assert.match(css, /html\.sticky-note-window \.notice-container/);
+	assert.match(css, /html\.sticky-note-window(?:\.sticky-note-window)? \.notice-container/);
 	assert.match(leaf, /SelectionToolbar/);
 	assert.match(leaf, /refreshStickyChrome/);
 	assert.match(leaf, /setupIntrusionGuard/);
@@ -81,6 +81,21 @@ test("selection toolbar and hidden Obsidian chrome remain configured", () => {
 	assert.doesNotMatch(chrome, /createElement\("style"\)/);
 	assert.doesNotMatch(chrome, /CRITICAL_STICKY_LAYOUT_CSS/);
 	assert.match(css, /::-webkit-scrollbar-button/);
+});
+
+test("editing toolbar cannot unhide itself and push edit-mode content down", () => {
+	const css = read("styles.css");
+	const chrome = read("core/utils/stickyChrome.ts");
+
+	assert.match(chrome, /#editingToolbarModalBar/);
+	assert.match(chrome, /#cMenuToolbarModalBar/);
+	assert.match(css, /#editingToolbarModalBar/);
+	assert.match(css, /#editingToolbarModalBar[\s\S]{0,400}display:\s*none/);
+	/* Theme/hide block must not assign display:flex (comment text alone is ok) */
+	assert.doesNotMatch(
+		css,
+		/#editingToolbarModalBar[^{]*\{[^}]*display:\s*flex/,
+	);
 });
 
 test("scroll and responsive content layout are configured", () => {
@@ -129,7 +144,7 @@ test("startup sticky window marks html and uses popout document", () => {
 	assert.match(chrome, /workspace-tab-header-container/);
 	assert.match(chrome, /view-header-nav-buttons/);
 	assert.match(css, /html\.sticky-note-window/);
-	assert.match(css, /html\.sticky-note-window \.workspace-tab-header/);
+	assert.match(css, /html\.sticky-note-window(?:\.sticky-note-window)? \.workspace-tab-header/);
 	assert.doesNotMatch(
 		css,
 		/html\.sticky-note-window \.workspace-tabs,\s*\nhtml\.sticky-note-window \.workspace-tab-header/,

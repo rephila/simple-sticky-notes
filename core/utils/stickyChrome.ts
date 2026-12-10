@@ -14,6 +14,14 @@ export const STICKY_CHROME_SELECTORS = [
 	".titlebar",
 	'[class*="editingToolbar"]',
 	'[class*="editing-toolbar"]',
+	/* Editing Toolbar / cMenu top bars — IDs beat class-only hide rules */
+	"#editingToolbarModalBar",
+	"#editingToolbarPopoverBar",
+	"#cMenuToolbarModalBar",
+	"#cMenuToolbarPopoverBar",
+	".cMenuToolbarDefaultAesthetic",
+	".obsidian-editing-toolbar",
+	".editing-toolbar",
 	".metadata-container",
 	".metadata-properties",
 	".metadata-add-button",
@@ -69,6 +77,8 @@ function hideElements(document: Document, selectors: readonly string[]): void {
 			if (element.closest(".sticky-note-color-picker")) return;
 			element.classList.add("is-sticky-hidden");
 			element.setAttribute("data-sticky-hidden", "true");
+			/* Inline display beats plugin ID rules like #editingToolbarModalBar.top */
+			element.style.setProperty("display", "none");
 		});
 	}
 }
@@ -88,11 +98,12 @@ export function watchStickyIntrusions(document: Document): () => void {
 	if (!isStickyNoteDocument(document)) return () => undefined;
 
 	const observer = new MutationObserver(() => {
-		hideStickyIntrusions(document);
+		/* Re-hide chrome too: Editing Toolbar injects bars on edit-mode switch. */
+		hideStickyChrome(document);
 	});
 
 	observer.observe(document.body, { childList: true, subtree: true });
-	hideStickyIntrusions(document);
+	hideStickyChrome(document);
 
 	return () => observer.disconnect();
 }

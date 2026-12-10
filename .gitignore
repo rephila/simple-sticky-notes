@@ -24,4 +24,9 @@ playwright-report
 
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
+
 graphify-out/
+.graphify/
+
+# Personal agent skills installed per machine, not part of the project
+.opencode/skills/
