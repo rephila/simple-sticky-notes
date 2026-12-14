@@ -22,8 +22,8 @@ The documented behaviour of Simple Sticky Notes keeps working while the next mil
 
 ### Out of Scope
 
-- [ ] Work not described in `README.md` or the repository rules — confirm scope with the owner before adding it.
-- [ ] Rewriting unrelated working code — record technical debt instead.
+- [ ] Work not described in `README.md` or the repository rules: confirm scope with the owner before adding it.
+- [ ] Rewriting unrelated working code: record technical debt instead.
 
 ## Context
 
@@ -41,7 +41,7 @@ The documented behaviour of Simple Sticky Notes keeps working while the next mil
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Start from the existing codebase map instead of a fresh interview | The repository already documents its surfaces and concerns | — Pending |
+| Start from the existing codebase map instead of a fresh interview | The repository already documents its surfaces and concerns |: Pending |
 
 ---
 *Last updated: 2026-11-28 after GSD onboarding from the existing codebase map*

@@ -1,4 +1,4 @@
-# Simple Sticky Notes — Test Matrix
+# Simple Sticky Notes: Test Matrix
 
 Run everything:
 

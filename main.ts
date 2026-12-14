@@ -384,7 +384,7 @@ export default class StickyNotesPlugin extends Plugin {
 		}
 		file = await this.ensureNoteFile(file);
 
-		// Never open a second popout for a file that already has one — adopt it.
+		// Never open a second popout for a file that already has one: adopt it.
 		if (file) {
 			const existingPopout = this.findPopoutLeafForFile(file.path);
 			if (existingPopout) {

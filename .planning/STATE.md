@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-11-28)
 
 **Core value:** The documented behaviour of Simple Sticky Notes keeps working while the next milestone is planned.
-**Current focus:** Phase 1 — Baseline verification
+**Current focus:** Phase 1: Baseline verification
 
 ## Current Position
 
 Phase: 1 of 2 (Baseline verification)
 Plan: 0 of 2 in current phase
 Status: Ready to plan
-Last activity: 2026-11-28 — GSD onboarding from the existing codebase map
+Last activity: 2026-11-28: GSD onboarding from the existing codebase map
 
 Progress: [░░░░░░░░░░] 0%
 

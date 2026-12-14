@@ -2,7 +2,7 @@
 
 ![Sticky Notes Cover](assets/repo-cover.jpg)
 
-Floating sticky-note windows for Obsidian — pin, colors, opacity, text colors, and workspace restore.
+Floating sticky-note windows for Obsidian: pin, colors, opacity, text colors, and workspace restore.
 
 Open a sticky note from the ribbon, command palette, or file context menu.
 
@@ -49,9 +49,9 @@ If you find this useful:
 ## Limitations
 
 - Requires Obsidian **1.5.0+** (the `minAppVersion` in `manifest.json`)
-- Desktop only — uses Electron APIs for pin, opacity, and window sizing
+- Desktop only: uses Electron APIs for pin, opacity, and window sizing
 - Relies on Obsidian popout / header DOM structure, which may change in future Obsidian versions
 
 ## License
 
-GNU Affero General Public License v3.0 — see [LICENSE](LICENSE).
+GNU Affero General Public License v3.0: see [LICENSE](LICENSE).

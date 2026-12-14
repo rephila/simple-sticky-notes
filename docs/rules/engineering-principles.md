@@ -29,7 +29,7 @@
 
 5. **Dependency Inversion.** High-level rules depend on stable interfaces at
    real substitution and test boundaries. Do not invent an interface purely for
-   style — an interface with a single implementation and no test seam is noise.
+   style: an interface with a single implementation and no test seam is noise.
    *Check:* Does each interface have at least two real uses, or a test seam?
 
 6. **Open/Closed.** Established extension points absorb new capabilities
@@ -38,7 +38,7 @@
    *Check:* Can a new variant be added without editing the core?
 
 7. **DRY.** Centralise genuinely identical rules, validation and contracts.
-   Coincidentally similar code in different domains stays separate — merging it
+   Coincidentally similar code in different domains stays separate: merging it
    creates a shared module that both sides then have to fight with.
    *Check:* Is this duplication of *rules*, or only of *shape*?
 
@@ -148,7 +148,7 @@
     complexity at most 15. One file owns one public concept and its name says
     which. Generated, vendored and data files are exempt and are marked as such.
     *Check:* Can this unit be read end to end without scrolling past a thousand
-    lines — and does its name still describe everything in it?
+    lines, and does its name still describe everything in it?
 
 ## Size and comprehension budgets
 
@@ -169,7 +169,7 @@
   seam that already exists: one class per file, one handler per operation, one
   step per function, one concern per module. `part1.ts` / `part2.ts`, a split
   at line 500, or a file that still exports six unrelated things is not a
-  split — it is the same file with two names.
+  split: it is the same file with two names.
 - **The hierarchy is the split line.** Directory → module → file → type →
   function. A directory lists its modules; a file lists its types; a type
   lists its methods. When a file exports more than one public concept, that is

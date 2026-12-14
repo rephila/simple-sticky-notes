@@ -14,7 +14,7 @@ export const STICKY_CHROME_SELECTORS = [
 	".titlebar",
 	'[class*="editingToolbar"]',
 	'[class*="editing-toolbar"]',
-	/* Editing Toolbar / cMenu top bars — IDs beat class-only hide rules */
+	/* Editing Toolbar / cMenu top bars: IDs beat class-only hide rules */
 	"#editingToolbarModalBar",
 	"#editingToolbarPopoverBar",
 	"#cMenuToolbarModalBar",
@@ -31,7 +31,7 @@ export const STICKY_CHROME_SELECTORS = [
 	".mod-footer-bar",
 	".floating-toc-div",
 	".daily-note-navbar",
-	/* Inline title chrome — hiding only .inline-title leaves .mod-header gap */
+	/* Inline title chrome: hiding only .inline-title leaves .mod-header gap */
 	".mod-header",
 	".inline-title",
 ] as const;
@@ -43,7 +43,7 @@ export const STICKY_INTRUSION_SELECTORS = [
 	".progress-bar",
 ] as const;
 
-/** Shared content inset — applied on preview/cm layers (not view-content). */
+/** Shared content inset: applied on preview/cm layers (not view-content). */
 export const STICKY_CONTENT_PADDING = "4px 16px 16px 20px";
 
 export function isStickyNoteDocument(document: Document): boolean {

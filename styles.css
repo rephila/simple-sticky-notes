@@ -278,7 +278,7 @@ html.sticky-note-window.sticky-note-window .view-header {
     height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
-    /* Explicit padding — do not rely on --file-margins (themes inject large top gaps). */
+    /* Explicit padding: do not rely on --file-margins (themes inject large top gaps). */
     padding: 4px var(--sticky-content-pad-right, 16px) var(--sticky-content-pad-bottom, 12px) var(--sticky-content-pad-left, 20px);
     box-sizing: border-box;
 }
@@ -913,7 +913,7 @@ html.sticky-note-window.sticky-note-window .mod-header {
     background: rgba(0, 0, 0, 0.12);
 }
 
-/* Heading submenu (Obsidian Menu) — match light sticky chrome, not app dark theme */
+/* Heading submenu (Obsidian Menu): match light sticky chrome, not app dark theme */
 html.sticky-note-window.sticky-note-window .menu,
 .app-container.sticky-note.sticky-note .menu {
     background-color: #ffffff;
@@ -1158,7 +1158,7 @@ html.sticky-note-window.sticky-note-window hr,
 
 /*
  * Editing Toolbar / cMenu must stay hidden in sticky popouts.
- * Do NOT set display:flex here — that previously overrode chrome hide
+ * Do NOT set display:flex here: that previously overrode chrome hide
  * rules (ID specificity) and pushed edit-mode content downward.
  * Match plugin selectors (#editingToolbarModalBar.top) so position:relative
  * top bars cannot reclaim display:flex and shift content.

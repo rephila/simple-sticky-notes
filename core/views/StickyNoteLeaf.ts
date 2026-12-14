@@ -136,7 +136,7 @@ export class StickyNoteLeaf {
 	}
 
 	private syncDocument() {
-		// Prefer the leaf view's ownerDocument — getContainer().doc can lag behind
+		// Prefer the leaf view's ownerDocument: getContainer().doc can lag behind
 		// during popout creation and point at the main window.
 		this.document =
 			this.leaf.view?.containerEl?.ownerDocument ??
@@ -367,7 +367,7 @@ export class StickyNoteLeaf {
 		);
 	}
 
-	/** Double-click reading view to enter editing (source) mode — same UX as classic sticky notes. */
+	/** Double-click reading view to enter editing (source) mode: same UX as classic sticky notes. */
 	private setupDoubleClickToEdit() {
 		if (this.doubleClickEditHandler) return;
 

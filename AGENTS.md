@@ -1,4 +1,4 @@
-# simple-sticky-notes — Agent Guide
+# simple-sticky-notes: Agent Guide
 
 > **Purpose.** This file is the single authoritative, persistent set of
 > instructions for coding agents working on **simple-sticky-notes**. It says *how*
@@ -14,7 +14,7 @@
 
 1. **Authority order.** The user's explicit current request wins. Then this
    file. Then the other project documents listed in section 11. Then the code
-   itself. When two sources disagree, follow the higher one and say so — do
+   itself. When two sources disagree, follow the higher one and say so: do
    not silently pick one.
 2. **Code is evidence of current behaviour, not of intent.** A source file
    shows what the program does now. A Markdown file shows what somebody
@@ -49,7 +49,7 @@
 | `core/` | 7 entries |
 | `graphify-out/` | knowledge graph output |
 | `test-results/` | test run output (generated) |
-| `tests/` | Simple Sticky Notes — Test Matrix |
+| `tests/` | Simple Sticky Notes: Test Matrix |
 | *root files* | `esbuild.config.mjs`, `LICENSE`, `main.js`, `main.ts`, `manifest.json`, `package.json`, `playwright.config.mjs`, `README.md`, `styles.css`, `tsconfig.json`, `version-bump.mjs`, `versions.json`, `vitest.config.ts` |
 
 ## 3. Commands
@@ -73,7 +73,7 @@ Every command above was read from this repository's manifests and CI configurati
 | --- | --- |
 | Remote | `https://github.com/rephila/simple-sticky-notes.git` |
 | Branch | `main` |
-| Working tree | 20 uncommitted path(s) — inspect before editing |
+| Working tree | 20 uncommitted path(s): inspect before editing |
 | Last commit | `3bcb666 2026-11-13 Split AGENTS.md into an index and docs/rules` |
 | Agent instruction file | `AGENTS.md` (this file) |
 
@@ -88,7 +88,7 @@ rewrite working code: a pre-existing violation that is unrelated to the current
 task is technical debt, not a reason to refactor. Document it; do not fix it as
 a side effect of unrelated work.
 
-Each principle carries a *check* — one question that tells you whether the code
+Each principle carries a *check*: one question that tells you whether the code
 respects it. If you cannot answer the check, the code does not respect it.
 
 ### The twenty-five principles, their checks and the budgets
@@ -117,7 +117,7 @@ The repository belongs to the person using it. Assume there is unsaved,
 uncommitted or unreviewable work in it at all times.
 
 - **Inspect before editing.** Run `git status --short` and read the relevant
-  diff before the first change. Note what was already modified — that is
+  diff before the first change. Note what was already modified: that is
   someone else's work in progress.
 - **Never destroy.** Do not run `git reset --hard`, `git clean`, `git checkout
   -- .`, `git restore .`, `git revert` without approval, or any command that
@@ -149,26 +149,26 @@ uncommitted or unreviewable work in it at all times.
 
 Work **one small, related feature or defect at a time**.
 
-1. **Inspect** — read the current state, the intended contract, the affected
+1. **Inspect**: read the current state, the intended contract, the affected
    code, the related tests and the working-tree diff.
-2. **Reproduce** — exercise the real thing or write a failing, focused test.
+2. **Reproduce**: exercise the real thing or write a failing, focused test.
    Record the actual observed result. Do not treat a dated report as proof
    that a defect still exists.
-3. **Classify** — `NOT_TESTED` · `TESTING` · `WORKING` · `BROKEN` ·
+3. **Classify**: `NOT_TESTED` · `TESTING` · `WORKING` · `BROKEN` ·
    `INCOMPLETE` · `MISSING` · `BLOCKED`.
-4. **Plan** — the smallest safe change that fully solves the task, the risks
+4. **Plan**: the smallest safe change that fully solves the task, the risks
    it carries and the verification that will prove it.
-5. **Implement** — real behaviour, not a mock, a no-op or a stub that fakes
+5. **Implement**: real behaviour, not a mock, a no-op or a stub that fakes
    success. Focused and non-destructive; no unrelated refactors.
-6. **Verify** — run the targeted analysis, test and build commands, and
+6. **Verify**: run the targeted analysis, test and build commands, and
    exercise the actual user flow where one exists. A green unit test is not
    UI verification.
-7. **Regress** — test the neighbouring behaviour the change could have
+7. **Regress**: test the neighbouring behaviour the change could have
    broken, and read the final diff.
-8. **Record** — write down what was changed, the exact commands that were
+8. **Record**: write down what was changed, the exact commands that were
    run, their real output, and what remains open. Update the project's own
    progress or audit notes where they exist.
-9. **Continue** — move to the next highest-priority independent unit, unless
+9. **Continue**: move to the next highest-priority independent unit, unless
    a genuine approval or environment limit blocks progress.
 
 Keep **implementation**, **automated verification** and **runtime/UI
@@ -182,7 +182,7 @@ unverified; saying so is the point.
 - A successful build is not a verification. A widget existing in source is
   not a working feature. A menu that enumerates is not a command that works.
 - If a tool, credential, device or environment is unavailable, the honest
-  status is `BLOCKED` with the reason — not a simulated success and not
+  status is `BLOCKED` with the reason, not a simulated success and not
   silence.
 - Never fabricate test counts, coverage numbers, build times, version numbers
   or benchmark results. Copy the real output, or report that you did not
@@ -205,19 +205,19 @@ deviation policy live in this repository's `.prettierrc`, `eslint` configuration
 
 ### Node.js + TypeScript
 
-**Coding standard — [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).**
+**Coding standard: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).**
 2-space indentation, 80 columns, semicolons, single quotes, `lowerCamelCase`
 values and functions, `UpperCamelCase` types and classes, `CONSTANT_CASE`
 module constants, `const` by default and never `var`, named exports over
 default exports, no `any` in a public signature, no `_` prefix on private
-members. `gts` — or the repository's own eslint + prettier configuration —
+members. `gts`, or the repository's own eslint + prettier configuration:
 enforces the mechanical half; a deviation is recorded in section 10.
 
 - Use the package manager the repository already uses (`package-lock.json` →
   `npm`, `pnpm-lock.yaml` → `pnpm`, `yarn.lock` → `yarn`). Never hand-edit a
   lockfile and never switch the package manager to "modernise" the project.
 - `node_modules/` is never committed. `dist/`, `build/`, `out/` and coverage
-  output are generated — never commit them.
+  output are generated: never commit them.
 - `npm install` in a workspace root can wipe a hoisted dependency tree. Check
   the root manifest for a `workspaces` field before installing at the root; when
   there is none, install inside the package directory that owns the manifest.
@@ -234,7 +234,7 @@ enforces the mechanical half; a deviation is recorded in section 10.
 - `process.exit()` bypasses pending writes and cleanup. Prefer returning from
   `main()` and setting `process.exitCode` instead.
 - stdout belongs to the program's contract. If the program speaks JSON-RPC,
-  MCP, or another machine protocol on stdout, log to stderr — a stray
+  MCP, or another machine protocol on stdout, log to stderr: a stray
   `console.log` corrupts the protocol stream.
 
 ## 10. Project-specific rules
@@ -275,21 +275,21 @@ enforces the mechanical half; a deviation is recorded in section 10.
 
 ### Coding standard enforcement
 
-- **repository root** — the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) — 2-space indent, 80 columns.
+- **repository root**: the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html): 2-space indent, 80 columns.
   The repository's own `.prettierrc` stays authoritative and is the configuration that enforces the standard.
-- **core/enums/** — the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) — 2-space indent, 80 columns.
+- **core/enums/**: the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html): 2-space indent, 80 columns.
   The repository's own `.prettierrc` stays authoritative and is the configuration that enforces the standard.
-- **tests/e2e/** — the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html) — 2-space indent, 80 columns.
+- **tests/e2e/**: the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html): 2-space indent, 80 columns.
   The repository's own `.prettierrc` stays authoritative and is the configuration that enforces the standard.
-- **repository root** — the [Google Markdown Style Guide](https://google.github.io/styleguide/docguide.html) — 80 columns.
+- **repository root**: the [Google Markdown Style Guide](https://google.github.io/styleguide/docguide.html): 80 columns.
   The repository's own `.markdownlint.json` stays authoritative and is the configuration that enforces the standard.
 
 - **The standard governs new and changed code.** The existing tree is not reformatted in one sweep; that would bury the real change under noise. A file you touch becomes standard-conforming when you touch it.
-- **A deviation is a decision, not an accident.** If the repository must differ from the standard — a generated file, a vendored tree, a third-party layout — say which, where and why, here.
+- **A deviation is a decision, not an accident.** If the repository must differ from the standard, a generated file, a vendored tree, a third-party layout, say which, where and why, here.
 ### Size debt (last measured snapshot)
 
 - **1 file(s) over the 1000-line ceiling.** Split by concern before extending any of them; the largest:
-  - `core/views/StickyNoteLeaf.ts` — 1,026 lines
+  - `core/views/StickyNoteLeaf.ts`: 1,026 lines
 - Counts are a point-in-time snapshot. Re-measure with the project's own tooling before relying on a line count; no external size report is installed.
 
 ## 11. Documentation, memory and agent context
@@ -306,7 +306,7 @@ has no documentation folder.
 **Where work is recorded.** Progress notes, audit results and decisions belong in the project's own documents, not in a chat transcript. If the repository has no such file yet, create one before the first change so the next session can resume without re-deriving the context. Update the same commit that changes the behaviour.
 
 **Detail rules:** `docs/rules/` carries the long form of the rules this file
-summarises — the twenty-five principles, the check of each and the size and
+summarises: the twenty-five principles, the check of each and the size and
 comprehension budgets. Read that file before planning a change to existing
 code; the short form in this file is binding on its own.
 
@@ -326,5 +326,5 @@ code; the short form in this file is binding on its own.
 *This file is the single authoritative agent instruction file for
 simple-sticky-notes. If another assistant-specific file (such as `CLAUDE.md` or
 `GEMINI.md`) exists in this repository, it may only add assistant-specific
-notes and point back here — it must never restate or fork these rules. When a
+notes and point back here: it must never restate or fork these rules. When a
 rule needs to change, change it here.*
